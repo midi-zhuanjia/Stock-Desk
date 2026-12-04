@@ -1,0 +1,27 @@
+# ==================== Python ====================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==================== 运行时数据（自动生成） ====================
+data/
+logs/
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# ==================== 操作系统 / 编辑器 ====================
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
