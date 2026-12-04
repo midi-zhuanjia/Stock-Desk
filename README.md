@@ -9,7 +9,7 @@
 ## 功能特性
 
 - **三栏布局**：自选列表 / K 线图 / 交易面板，可拖动分隔条调整宽度。
-- **币安风格 K 线**：绿涨红跌、蜡烛间留缝、无均线/成交量，支持自由拖动、滚轮缩放、双击复位。
+- **K 线**：绿涨红跌、蜡烛间留缝、无均线/成交量，支持自由拖动、滚轮缩放、双击复位。
 - **多周期**：`1m` / `5m` / `15m` / `1h` / `1d` / `1wk`。
 - **自选管理**：添加、删除、上移/下移、右键菜单、单键刷新。
 - **模拟盘交易**：
@@ -173,43 +173,6 @@ python -m venv .venv
 - 币安接口被限制：可尝试把 `加密接口域名` 改为 `https://api.binance.com`，或配置 `HTTP代理`。
 - 美股行情异常：把 `美股数据源` 改为 `"sina"`。
 - 国内网络建议按需配置代理，程序不会上传任何本地数据。
-
----
-
-## 项目结构
-
-```
-StockDesk/
-├─ main.py                     # 入口：日志、单实例、托盘、主窗口
-├─ config.py                   # ★ 参数设置区（无命令行参数）
-├─ requirements.txt
-├─ 启动.bat                    # pythonw 无窗口启动
-├─ core/
-│  ├─ models.py                # Candle / Quote / Position / TradeRecord
-│  ├─ storage.py               # SQLite 持久化
-│  ├─ account.py               # 模拟盘交易引擎
-│  ├─ risk.py                  # 强平价、止盈止损判断
-│  ├─ autostart.py             # 开机自启（注册表）
-│  ├─ fmt.py                   # 价格/金额格式化
-│  ├─ icon.py                  # 运行时绘制程序图标
-│  ├─ workers.py               # 后台线程池
-│  └─ datasource/
-│     ├─ base.py               # 数据源抽象与代码识别
-│     ├─ binance.py            # 币安加密行情
-│     ├─ binance_stock.py      # 币安代币化股票
-│     ├─ sina.py               # 新浪美股行情
-│     └─ registry.py           # 数据源路由 + 内存缓存
-├─ ui/
-│  ├─ main_window.py           # 三栏主窗口
-│  ├─ chart_widget.py          # K 线图
-│  ├─ watchlist_panel.py       # 自选列表
-│  ├─ trade_panel.py           # 交易面板
-│  ├─ history_dialog.py        # 历史仓位窗口
-│  ├─ settings_dialog.py       # 账户设置
-│  └─ tray.py                  # 系统托盘
-├─ data/                       # 运行时生成（已忽略）
-└─ logs/                       # 运行时生成（已忽略）
-```
 
 ---
 
